@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Job Match Predictor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>AI Job Match Predictor</h1>
+        <p>
+          Paste a resume and a job description to instantly see how well they match,
+          powered by FastAPI, LangChain, Hugging Face and Pinecone.
+        </p>
+      </header>
+
+      <main class="main">
+        <section class="card card-inputs">
+          <div class="field-group">
+            <label for="resume">Candidate Resume</label>
+            <textarea id="resume" placeholder="Paste resume text here..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="job">Job Description</label>
+            <textarea id="job" placeholder="Paste job description here..."></textarea>
+          </div>
+
+          <button id="matchBtn">Predict Match</button>
+          <p id="error" class="error hidden"></p>
+        </section>
+
+        <section class="card card-output">
+          <h2>Match Result</h2>
+          <div id="loading" class="loading hidden">Analyzing match...</div>
+          <div id="result" class="result hidden">
+            <div class="score-row">
+              <span class="score-label">Score:</span>
+              <span id="scoreValue" class="score-value">0.00</span>
+            </div>
+            <div class="score-row">
+              <span class="score-label">Match Level:</span>
+              <span id="labelValue" class="chip">-</span>
+            </div>
+            <h3>Explanation</h3>
+            <p id="explanationValue"></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Backend: FastAPI, LangChain, Hugging Face, Pinecone · Deployable on AWS Lambda</span>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
